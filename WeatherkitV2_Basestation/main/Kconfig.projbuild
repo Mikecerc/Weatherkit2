@@ -1,0 +1,27 @@
+menu "WeatherKit base station"
+config WK_USE_MOCK_HARDWARE
+    bool "Use simulated radio network and GPS"
+    default y
+
+config WK_USE_M10N_UART
+    bool "Use temporary MAX-M10N UART GPS"
+    default n
+    help
+        Use the live gateway GPS feed with the MAX-M10N jumper wires,
+        even when hardware simulation is enabled. Enable the physical
+        radio separately by turning off hardware simulation.
+
+config WK_MESH_GNSS_PPS
+    bool "Use GNSS PPS for the LoRa mesh gateway clock"
+    default y
+    help
+        Disable for bench operation on the gateway's local timer.
+        A free-running gateway does not share a PPS clock with other gateways.
+
+config WK_ENABLE_DISPLAY
+    bool "Initialize the local display"
+    default y
+    help
+        Disable for headless operation or when the attached panel does
+        not match the selected board support package display profile.
+endmenu

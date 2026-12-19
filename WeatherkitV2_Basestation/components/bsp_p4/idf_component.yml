@@ -1,0 +1,3 @@
+dependencies:
+  lvgl/lvgl: "~9.5.0"  # PPA draw unit + shared desktop API version
+  waveshare/esp32_p4_platform: "^2.0.1"

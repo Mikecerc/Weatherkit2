@@ -1,0 +1,6 @@
+idf_component_register(SRCS "ui.cpp" "map.cpp" INCLUDE_DIRS "." REQUIRES core lvgl__lvgl)
+set_source_files_properties(map.cpp PROPERTIES COMPILE_OPTIONS -O2)
+option(WK_MAP_BENCHMARK_ON_BOOT "Run the map benchmark once on firmware startup" OFF)
+if(WK_MAP_BENCHMARK_ON_BOOT)
+    target_compile_definitions(${COMPONENT_LIB} PRIVATE WK_MAP_BENCHMARK_ON_BOOT=1)
+endif()

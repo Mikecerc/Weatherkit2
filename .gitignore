@@ -1,0 +1,4 @@
+/.toolchains/
+/arm-gnu-toolchain-14.3.rel1-windows.zip
+/Sensorboard_SRC/WeatherKitV2_SensorBoard/build/
+/Sensorboard_SRC/WeatherKitV2_SensorBoard/CMakeUserPresets.json

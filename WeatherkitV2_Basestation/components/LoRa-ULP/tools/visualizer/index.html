@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoRa-ULP · Test replay</title><link rel="stylesheet" href="/panel.css"><script defer src="/panel.js"></script></head>
+<body><header><strong><i></i> LoRa-ULP</strong><span>Test replay</span><button id="rerun">↻ &nbsp; Re-run Tests</button></header>
+<div class="workspace"><aside><h2>Test suite</h2><p id="counts" aria-live="polite"></p><label>Category <select id="category"><option>All categories</option></select></label><nav id="cases" aria-label="Test cases"></nav></aside>
+<main><p id="status" role="status"></p><div class="heading"><h1 id="title">Select a test</h1><span id="meta"></span></div>
+<section>
+    <div class="heading">
+        <h2>Mesh topology</h2>
+        <div class="mesh-key"><span class="parent-key">Preferred parent</span><span class="neighbor-key">Selected node’s RF links</span><span>Power and RSSI in dBm</span></div>
+    </div>
+    <div class="mesh-frame">
+        <svg id="mesh" width="960" height="480" viewBox="0 0 960 480" aria-label="Mesh layout and preferred parents">
+            <defs>
+                <marker id="parent-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path d="M0 0L10 5L0 10Z" fill="var(--mint)"/>
+                </marker>
+                <marker id="packet-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+                    <path d="M0 0L10 5L0 10Z" fill="context-stroke"/>
+                </marker>
+            </defs>
+            <g id="mesh-overlay"></g>
+        </svg>
+    </div>
+    <div id="legend" aria-label="Transmission arrow colors by packet type"></div>
+</section>
+<div class="controls"><button id="prev" title="Previous event">◀│</button><button id="play">Play</button><button id="next" title="Next event">│▶</button><select id="speed" aria-label="Playback speed"><option>0.25x</option><option>0.5x</option><option selected>1x</option><option>2x</option><option>4x</option></select><input id="scrub" type="range" min="0" value="0" aria-label="Replay time"><output id="time"></output></div>
+<section><div class="heading"><h2>Node state</h2><label for="node">Node <select id="node" disabled><option value="">No nodes</option></select></label></div>
+<p id="node-status"></p><dl id="node-stats"></dl>
+<details id="node-neighbors"><summary>One-hop neighbors</summary><div id="neighbors"></div></details></section>
+<section><div class="heading"><h2>TDMA timeline</h2><label>Window <select id="zoom"><option value="100000">100 ms</option><option value="1000000" selected>1 s</option><option value="5000000">5 s</option><option value="0">Full run</option></select></label></div><canvas id="lanes" aria-label="Radio swimlanes and selectable events"></canvas><div id="radios"></div></section>
+<div class="details"><section><div class="heading"><h2>Event log</h2><select id="filter" aria-label="Filter events"></select></div><div id="events"></div><div class="paging"><button id="older">Earlier</button><button id="later">Later</button></div></section><section><h2>Event inspector</h2><div id="inspect"></div></section></div>
+<section><h2>Assertions</h2><div id="checks"></div></section></main></div></body></html>
